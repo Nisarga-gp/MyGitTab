@@ -1,0 +1,30 @@
+// This is your Prisma schema file
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Vendor {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  category  String?
+  invoices  Invoice[]
+}
+
+
+model Invoice {
+  id          Int      @id @default(autoincrement())
+  invoiceNo   String
+  date        DateTime
+  amount      Float
+  status      String
+  vendorId    Int
+  vendor      Vendor   @relation(fields: [vendorId], references: [id])
+}

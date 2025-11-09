@@ -1,0 +1,12 @@
+[
+  {
+    "vendor": { "name": "Vendor A" },
+    "amount": 5000,
+    "date": "2025-01-01"
+  },
+  {
+    "vendor": { "name": "Vendor B" },
+    "amount": 3200,
+    "date": "2025-02-01"
+  }
+]
